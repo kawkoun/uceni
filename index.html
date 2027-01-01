@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8">
 <title>Učení hrou</title>
+<link rel="icon" type="image/png" href="/ikony/hlavni-192.png">
+<link rel="apple-touch-icon" href="/ikony/hlavni-180.png">
 <meta name="claude:search" content="Dětský web s výukovými hrami. Úvod má dvě velké ikony, křečka a myšku, pod každou jsou hry jednoho dítěte: slepá mapa pohoří Česka, slepá mapa krajů a krajských měst, malá násobilka, vyjmenovaná slova, hodiny, počítání do 100, anglická slovíčka, ú a ů, geometrické tvary. Co nejde, vrací se častěji, a výsledek jde poslat přes WhatsApp. Barevné, určené pro iPad. Czech learning games hub for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
@@ -54,6 +56,7 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;min-heigh
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.rules>div{background:#ffffff14;border-radius:20px;padding:8px 24px 18px;font-size:20px}.bigl{font:800 96px/1.15 "Baloo 2",Andika,sans-serif;color:var(--sun)}
 .vl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid #ffffff2e;padding:8px 0}.vl .bigl{font-size:70px}.vl p{display:flex;flex-wrap:wrap;gap:8px;margin:0}.vl span{background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 14px;font-size:21px}
 @media(max-width:600px){#qz{grid-template-columns:1fr;align-content:center}.qv>svg{max-width:210px}.pic .qo{grid-template-columns:1fr 1fr}.qo .op{min-height:52px;font-size:20px}.qo.big .op{min-height:90px}.vl{grid-template-columns:54px minmax(0,1fr)}.vl .bigl{font-size:52px}}
+html[data-dite] #hub,html[data-dite] #girl>.back:not(#rl){display:none!important}
 #rl{margin-top:28px}.rd{max-width:860px;width:100%}.rd h3{font:800 23px/1.2 'Baloo 2',Andika,sans-serif;margin:26px 0 8px}.rd p{margin:0 0 6px}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:20px}.kp b{display:block;font:800 36px/1.1 'Baloo 2',Andika,sans-serif;color:var(--sun)}.br{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 36px;gap:10px;align-items:center;padding:4px 0}.br i{height:18px;border-radius:5px;background:#f0785f}.dy{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;border-top:1px solid #ffffff2e;padding:9px 0}#tl{min-height:48px;width:100%;max-width:300px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font-size:20px;padding:4px 14px;margin-bottom:6px}
 #hw{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,4vw,48px);align-items:center}#cl{width:100%;max-width:min(520px,58vh);margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}#cl text{font:800 34px "Baloo 2",Andika,sans-serif;text-anchor:middle;fill:#1d2a22}#cl [id]{cursor:grab}
 #hw .ops{display:grid;gap:12px;max-width:420px}#hw .op{min-height:60px;font-size:22px;text-align:left;padding:8px 22px}#hw .op.yes{background:var(--ok);color:#fff}#hw .b{margin-top:16px;min-width:160px}#hw .dg{font:800 64px/1 "Baloo 2",Andika,sans-serif;color:var(--sun);margin:0 0 14px}
@@ -367,6 +370,8 @@ const GAMES=[
  {id:'tvary',t:'Geometrické tvary',who:['amelka'],pic:`<svg viewBox="0 0 300 170" aria-hidden="true"><rect x="28" y="52" width="68" height="68" fill="#2475d0"/><path d="M152 44l44 78h-88z" fill="#ffd043"/><circle cx="238" cy="86" r="38" fill="#e5322d"/></svg>`,pct:g=>qpct(g,'tvary')},
 ];
 const cz=s=>s<60?Math.max(1,Math.round(s))+' s':Math.round(s/60)+' min';
+// stránky /liza/ a /amelka/ mají nastavené dítě a otevřou se rovnou na něm
+const HOME=window.DITE||'';
 let who='liza',game='',G=null,tm=0,last=0;
 
 // --- záznam cvičení (dnešní souhrn do zprávy), zůstává jen v tomto zařízení
@@ -407,7 +412,8 @@ const telm=()=>{const ok=!wa().includes('wa.me/?'),v=$('tl').value.trim();$('tlm
 
 // --- stránky
 function route(){
-  clearTimeout(tm);const h=location.hash.slice(1),[g,id]=h.split('-');
+  clearTimeout(tm);let h=location.hash.slice(1),g,id;
+  if(HOME&&!h)h=HOME;if(HOME&&!GIRLS[h.split('-')[0]]&&h!='pohori')h=HOME;[g,id]=h.split('-');
   const v=h=='pohori'?'pohori':GIRLS[g]?(id&&(id=='rodice'||GAMES.some(x=>x.id==id&&x.who.includes(g)&&!x.href))?'play':'girl'):'hub';
   ['hub','girl','play','pohori'].forEach(x=>$(x).hidden=x!=v);if(v=='girl'||v=='play')who=g;
   document.body.className=v=='girl'?who:'';
