@@ -1,6 +1,8 @@
 // Sběr výsledků z webu Učení hrou do této tabulky.
-// Jediné, co změníš: kód pro rodiče v uvozovkách (aspoň 8 znaků, nikomu cizímu neříkej).
+// Změň jen dva řádky: kód pro rodiče (aspoň 8 znaků, nikomu cizímu neříkej)
+// a adresy, kam má chodit mail po cvičení (víc adres odděl čárkou).
 const KOD_RODICE = 'ZMEN-ME';
+const MAILY = '';
 
 const LIST = 'Cvičení';
 const HLAVA = ['Den', 'Kdo', 'Hra', 'Od', 'Do', 'Sekund', 'Otázek', 'Chyb', 'Nejčastější chyby', 'Zařízení', 'Zapsáno', 'Klíč'];
@@ -56,3 +58,45 @@ function cti_(kod) {
 }
 
 function doGet() { return odpoved_({ ok: true, sluzba: 'Učení hrou' }); }
+
+// === Mail po cvičení ===
+// Jednou spusť funkci „nastavit“. Skript pak každých 10 minut zkontroluje, jestli některá docvičila.
+const HRY = { pohori: 'Pohoří Česka', kraje: 'Kraje a krajská města', nasobilka: 'Malá násobilka', vyjm: 'Vyjmenovaná slova', hodiny: 'Hodiny', pocitani: 'Počítání do 100', anglictina: 'Angličtina', uu: 'Čárka, nebo kroužek', tvary: 'Geometrické tvary' };
+const PASMO = 'Europe/Prague';
+
+function nastavit() {
+  list_();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'oznamit').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('oznamit').timeBased().everyMinutes(10).create();
+}
+
+function oznamit() {
+  if (!MAILY) return;
+  const l = list_(), n = l.getLastRow(), ted = Date.now(), p = PropertiesService.getScriptProperties();
+  if (n < 2) return;
+  const skup = {};
+  l.getRange(2, 1, n - 1, 11).getValues().forEach(r => { const k = r[0] + '|' + r[1]; (skup[k] = skup[k] || []).push(r); });
+  const min = s => s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min';
+  const cas = d => d instanceof Date ? Utilities.formatDate(d, PASMO, 'H:mm') : '';
+  const dnes = Utilities.formatDate(new Date(), PASMO, 'yyyy-MM-dd');
+  Object.keys(skup).forEach(k => {
+    const R = skup[k], posl = Math.max.apply(null, R.map(r => new Date(r[10]).getTime()));
+    // ještě cvičí, nebo je to starý záznam
+    if (ted - posl < 8 * 60000 || ted - posl > 24 * 3600000) return;
+    const otazek = R.reduce((a, r) => a + Number(r[6]), 0);
+    if (otazek <= Number(p.getProperty('mail|' + k) || 0)) return;
+    const poc = Number(p.getProperty('pocet|' + dnes) || 0);
+    if (poc >= 12) return; // pojistka proti zahlcení schránky
+    const den = k.split('|')[0], kdo = k.split('|')[1], d = den.split('-'), kdy = den === dnes ? 'dnes' : Number(d[2]) + '. ' + Number(d[1]) + '.';
+    const radky = R.map(r => {
+      let ch = {}; try { ch = JSON.parse(r[8]); } catch (x) {}
+      const nej = Object.keys(ch).sort((a, b) => ch[b] - ch[a]).slice(0, 5).map(x => x + ' (' + ch[x] + '×)').join(', ');
+      return (HRY[r[2]] || r[2]) + ', ' + cas(r[3]) + ' až ' + cas(r[4]) + '\nČas ' + min(r[5]) + ', otázek ' + r[6] + ', chyb ' + r[7] + (nej ? '\nNejčastější chyby: ' + nej : '');
+    });
+    MailApp.sendEmail({ to: MAILY, name: 'Učení hrou', subject: kdo + ' ' + kdy + ' cvičila (' + min(R.reduce((a, r) => a + Number(r[5]), 0)) + ')', body: radky.join('\n\n') + '\n\nCelý přehled: https://uceni.kawkoun.cz/rodice' });
+    p.setProperty('mail|' + k, String(otazek)); p.setProperty('pocet|' + dnes, String(poc + 1));
+  });
+  // úklid starých značek
+  const hranice = Utilities.formatDate(new Date(ted - 7 * 86400000), PASMO, 'yyyy-MM-dd');
+  p.getKeys().forEach(x => { const den = x.split('|')[1]; if (/^(mail|pocet)\|/.test(x) && den < hranice) p.deleteProperty(x); });
+}
