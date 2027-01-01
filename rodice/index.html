@@ -15,7 +15,7 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 <form id="f" hidden><p><label for="kod">Zadej kód pro rodiče</label></p><input id="kod" type="password" autocomplete="current-password"> <button>Otevřít</button></form>
 <p id="m" aria-live="polite"></p><div id="g"></div><p id="z"></p></div>
 <script>{
-const SBER='';
+const SBER='https://script.google.com/macros/s/AKfycbxOxIRKrLqqp7Dg18f2xS7hN-Dahbn_AbmO3KOoMuBpw0x6t6n70ngX9ghF2dDs4Zuxxg/exec';
 const HRY={pohori:'Pohoří Česka',kraje:'Kraje a krajská města',nasobilka:'Malá násobilka',vyjm:'Vyjmenovaná slova',hodiny:'Hodiny',pocitani:'Počítání do 100',anglictina:'Angličtina',uu:'Čárka, nebo kroužek',tvary:'Geometrické tvary'};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=x=>Number(x)||0;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

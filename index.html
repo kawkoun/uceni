@@ -386,7 +386,7 @@ function days(id){
   return L;
 }
 // --- odesílání do tabulky rodičů. Bez adresy SBER se nic neposílá.
-const SBER='';
+const SBER='https://script.google.com/macros/s/AKfycbxOxIRKrLqqp7Dg18f2xS7hN-Dahbn_AbmO3KOoMuBpw0x6t6n70ngX9ghF2dDs4Zuxxg/exec';
 const DEV=(()=>{let d=load('uceni-zarizeni','');if(!/^[a-z0-9]{8,16}$/.test(d)){d=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12);save('uceni-zarizeni',d)}return d})();
 let st=0,sb=false;
 const syncSoon=(t=6000)=>{if(!SBER)return;clearTimeout(st);st=setTimeout(sync,t)};
