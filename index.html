@@ -378,13 +378,27 @@ let who='liza',game='',G=null,tm=0,last=0;
 const LOG=()=>who+'-'+game+'-dny';
 const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hezky=k=>k.split('-').reverse().slice(0,2).map(Number).join('. ')+'.';
 const name=()=>GIRLS[who].n[0]+GIRLS[who].n.slice(1).toLowerCase(),num0=x=>Number(x)||0;
-function log(ok,nm){const n=Date.now(),L=load(LOG(),{}),k=iso(),d=L[k]??={s:0,q:0,e:0,err:{}};d.s+=last&&n-last<6e4?(n-last)/1000:4;last=n;d.q++;if(!ok){d.e++;d.err[nm]=(d.err[nm]||0)+1}for(const o of Object.keys(L).sort().slice(0,-30))delete L[o];save(LOG(),L)}
+function log(ok,nm){const n=Date.now(),L=load(LOG(),{}),k=iso(),d=L[k]??={s:0,q:0,e:0,err:{}};d.a??=n;d.b=n;d.s+=last&&n-last<6e4?(n-last)/1000:4;last=n;d.q++;if(!ok){d.e++;d.err[nm]=(d.err[nm]||0)+1}for(const o of Object.keys(L).sort().slice(0,-30))delete L[o];save(LOG(),L);syncSoon()}
 // dny jedné hry; pohoří má vlastní záznamy po cvičeních
 function days(id){
   if(id!='pohori')return load(who+'-'+id+'-dny',{});
-  const L={};for(const x of Object.values(load('pohori-cr-1-out',{}))){if(!x?.at)continue;const d=L[iso(new Date(x.at))]??={s:0,q:0,e:0,err:{}};d.s+=num0(x.s);d.q+=num0(x.q);d.e+=num0(x.e);for(const k in x.err||{}){const nm=POH[k]||k;d.err[nm]=(d.err[nm]||0)+num0(x.err[k])}}
+  const L={};for(const x of Object.values(load('pohori-cr-1-out',{}))){if(!x?.at)continue;const d=L[iso(new Date(x.at))]??={s:0,q:0,e:0,err:{}};d.s+=num0(x.s);d.q+=num0(x.q);d.e+=num0(x.e);const t0=Date.parse(x.at);d.a=Math.min(d.a??t0,t0);d.b=Math.max(d.b??0,t0+num0(x.s)*1000);for(const k in x.err||{}){const nm=POH[k]||k;d.err[nm]=(d.err[nm]||0)+num0(x.err[k])}}
   return L;
 }
+// --- odesílání do tabulky rodičů. Bez adresy SBER se nic neposílá.
+const SBER='';
+const DEV=(()=>{let d=load('uceni-zarizeni','');if(!/^[a-z0-9]{8,16}$/.test(d)){d=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12);save('uceni-zarizeni',d)}return d})();
+let st=0,sb=false;
+const syncSoon=(t=6000)=>{if(!SBER)return;clearTimeout(st);st=setTimeout(sync,t)};
+async function sync(){
+  if(!SBER||sb)return;const sent=load('uceni-odeslano',{}),rows=[],keep=who,now={};
+  for(const k of Object.keys(GIRLS)){who=k;for(const g of GAMES.filter(x=>x.who.includes(k))){const L=days(g.id);for(const d of Object.keys(L).sort().slice(-14)){const v=L[d];if(!v.q)continue;const id=[k,g.id,d].join('|'),h=[v.q,v.e,Math.round(v.s)].join('/');now[id]=h;if(sent[id]!=h)rows.push({kdo:k,hra:g.id,den:d,od:Math.round(v.a||0),do:Math.round(v.b||0),s:Math.round(v.s),q:v.q,e:v.e,err:Object.fromEntries(worst(v.err,12))})}}}
+  who=keep;if(!rows.length)return;sb=true;let ok=false;
+  try{const r=await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({zarizeni:DEV,radky:rows.slice(0,40)}),keepalive:true});ok=(await r.json()).ok===true}catch(e){}
+  sb=false;if(ok){for(const x of rows.slice(0,40)){const id=[x.kdo,x.hra,x.den].join('|');sent[id]=now[id]}for(const id in sent)if(!now[id])delete sent[id];save('uceni-odeslano',sent);if(rows.length>40)syncSoon(1000)}
+}
+document.addEventListener('visibilitychange',()=>{document.hidden?sync():syncSoon(1500)});addEventListener('online',()=>syncSoon(1500));
+document.addEventListener('click',e=>{if(e.target.closest('#pohori'))syncSoon()});
 const worst=(err,n=5)=>Object.entries(err).sort((a,b)=>b[1]-a[1]).slice(0,n);
 const lines=d=>[`Čas: ${cz(d.s)}, otázek: ${d.q}, chyb: ${d.e}`,worst(d.err).length?'Nejčastější chyby: '+worst(d.err).map(a=>`${a[0]} (${a[1]}×)`).join(', '):'Bez chyby.'];
 function report(all){
@@ -405,7 +419,7 @@ function rodice(){
   $('play').innerHTML=top2(name()+': pro rodiče')+`<div class="row">${send()}</div><div class="rd"><div class="kp">${[['Čas',Q?cz(S):'0 min'],['Dnů cvičení',Object.keys(D).length],['Otázek',Q],['Chyb',C]].map(a=>`<div><b>${a[1]}</b>${a[0]}</div>`).join('')}</div>
   <h3>Nejčastější chyby</h3>${W.map(a=>`<div class="br"><span>${esc(a[0])}</span><i style="width:${a[1]/W[0][1]*100}%"></i><b>${a[1]}</b></div>`).join('')||'<p>Zatím žádné chyby.</p>'}
   <h3>Po dnech</h3>${Object.keys(D).sort().reverse().map(k=>`<div class="dy"><b>${hezky(k)}</b><div>${D[k].map(([t,d])=>`<p>${t}: ${cz(d.s)}, otázek ${d.q}, chyb ${d.e}</p>`).join('')}</div></div>`).join('')||'<p>Až proběhne první cvičení, objeví se tady.</p>'}
-  <h3><label for="tl">WhatsApp číslo na maminku</label></h3><input id="tl" type="tel" autocomplete="off" placeholder="603 000 000" value="${esc(tel)}"><p id="tlm"></p><p>Údaje i číslo zůstávají jen v tomto iPadu. Odešlou se, až ve WhatsAppu klepneš na odeslat.</p></div>`;
+  <h3><label for="tl">WhatsApp číslo na maminku</label></h3><input id="tl" type="tel" autocomplete="off" placeholder="603 000 000" value="${esc(tel)}"><p id="tlm"></p><p>${SBER?'Výsledky se samy ukládají do přehledu pro rodiče. Telefonní číslo zůstává jen v tomto zařízení.':'Údaje i číslo zůstávají jen v tomto iPadu. Odešlou se, až ve WhatsAppu klepneš na odeslat.'}</p></div>`;
   telm();
 }
 const telm=()=>{const ok=!wa().includes('wa.me/?'),v=$('tl').value.trim();$('tlm').textContent=!v?'Bez čísla WhatsApp nabídne seznam kontaktů.':ok?'Uloženo. WhatsApp otevře rovnou konverzaci s maminkou.':'Číslo není celé. Zadej devět číslic, nebo číslo s předvolbou.'};
@@ -708,6 +722,6 @@ function qres(ok,b){
   say(x.hint||(x.pic?`Tohle je <b>${esc(b.getAttribute('aria-label'))}</b>. Zkus to znovu.`:'Zkus to ještě jednou.'),'bad');
 }
 
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>{route();syncSoon(1500)});route();syncSoon(2500);
 }
 </script></body></html>

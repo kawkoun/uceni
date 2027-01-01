@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Učení: rodiče</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/ikony/hlavni-192.png"><link rel="apple-touch-icon" href="/ikony/hlavni-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Učení">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#12443b;color:#fffdf3;font:17px/1.45 Andika,Verdana,sans-serif}[hidden]{display:none!important}
+.w{max-width:1120px;margin:auto;padding:24px 16px 48px}h1{font:800 34px/1.1 "Baloo 2",Andika,sans-serif;margin:0}h2{font:800 30px/1.1 "Baloo 2",Andika,sans-serif;margin:0}h3{font:700 19px/1.2 "Baloo 2",Andika,sans-serif;margin:20px 0 6px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}button,input{font:inherit;border:0;border-radius:12px;min-height:46px;padding:6px 18px}button{background:#ffd043;color:#1d2a22;font-weight:700;cursor:pointer}button.g{background:#ffffff1f;color:inherit;font-weight:400}input{background:#fffdf3;color:#1d2a22;font-size:18px;width:100%;max-width:300px}:focus-visible{outline:3px solid #ffd043;outline-offset:2px}
+#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}.c{border-radius:22px;padding:20px;color:#1d2a22}.liza{background:#ffb347}.amelka{background:#7fd1de}.h{display:flex;gap:14px;align-items:center}.h img{width:66px;height:66px;border-radius:16px}.h p{margin:2px 0 0;font-weight:700}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;background:#fffdf3;border-radius:16px;padding:12px}.k b{display:block;font:800 25px/1.1 "Baloo 2",Andika,sans-serif}.k span{font-size:14px}
+.d{background:#fffdf3;border-radius:14px;padding:10px 14px;margin-top:8px}.d p{margin:3px 0;font-size:16px}.d .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}.ch{display:flex;flex-wrap:wrap;gap:6px}.ch span{background:#fffdf3;border-radius:10px;padding:4px 12px}
+</style></head><body><div class="w"><header><h1>Jak holky cvičí</h1><button id="obn" class="g" hidden>Obnovit</button></header>
+<form id="f" hidden><p><label for="kod">Zadej kód pro rodiče</label></p><input id="kod" type="password" autocomplete="current-password"> <button>Otevřít</button></form>
+<p id="m" aria-live="polite"></p><div id="g"></div><p id="z"></p></div>
+<script>{
+const SBER='';
+const HRY={pohori:'Pohoří Česka',kraje:'Kraje a krajská města',nasobilka:'Malá násobilka',vyjm:'Vyjmenovaná slova',hodiny:'Hodiny',pocitani:'Počítání do 100',anglictina:'Angličtina',uu:'Čárka, nebo kroužek',tvary:'Geometrické tvary'};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=x=>Number(x)||0;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const min=s=>s<60?Math.round(s)+' s':Math.round(s/60)+' min',cas=t=>t?new Date(t).toLocaleTimeString('cs-CZ',{hour:'numeric',minute:'2-digit'}):'';
+const KK='uceni-rodice-kod';let kod='';try{kod=localStorage.getItem(KK)||''}catch(e){}
+const den=k=>{const d=new Date(k+'T12:00'),v=new Date();v.setDate(v.getDate()-1);return k==iso(new Date())?'Dnes':k==iso(v)?'Včera':d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'})};
+const sum=(L,k)=>L.reduce((a,x)=>a+N(x[k]),0);
+const errs=(L,n)=>{const E={};for(const x of L){let o={};try{o=JSON.parse(x.err)}catch(e){}for(const k in o)E[k]=(E[k]||0)+N(o[k])}return Object.entries(E).sort((a,b)=>b[1]-a[1]).slice(0,n)};
+function dite(id,jm,R){
+  const L=R.filter(x=>x.kdo==jm),dny=[...new Set(L.map(x=>x.den))].sort().reverse(),dn=L.filter(x=>x.den==iso(new Date())),od=iso(new Date(Date.now()-6*864e5)),t=L.filter(x=>x.den>=od),E=errs(t,8);
+  return `<section class="c ${id}"><div class="h"><img src="/ikony/${id}-180.png" alt=""><div><h2>${jm}</h2><p>${dn.length?`Dnes cvičila ${min(sum(dn,'s'))}, naposledy v ${cas(Math.max(...dn.map(x=>N(x.do))))}`:dny.length?'Dnes ještě necvičila':'Zatím žádné cvičení'}</p></div></div>
+  <div class="k">${[['Čas',min(sum(t,'s'))],['Dní',new Set(t.map(x=>x.den)).size],['Otázek',sum(t,'q')],['Chyb',sum(t,'e')]].map(a=>`<div><b>${a[1]}</b><span>${a[0]}</span></div>`).join('')}</div><p>Součet za posledních 7 dní</p>
+  ${E.length?`<h3>Co jí teď nejde</h3><div class="ch">${E.map(a=>`<span>${esc(a[0])} ${a[1]}×</span>`).join('')}</div>`:''}
+  ${dny.length?'<h3>Po dnech</h3>':''}${dny.slice(0,14).map(k=>{const D=L.filter(x=>x.den==k).sort((a,b)=>N(a.od)-N(b.od));return `<div class="d"><div class="t"><span>${esc(den(k))}</span><span>${min(sum(D,'s'))}</span></div>${D.map(x=>`<p>${cas(N(x.od))}–${cas(N(x.do))} ${esc(HRY[x.hra]||x.hra)}: otázek ${N(x.q)}, chyb ${N(x.e)}</p>`).join('')}</div>`}).join('')}</section>`;
+}
+async function nacti(){
+  if(!SBER){$('m').textContent='Přehled ještě není zapnutý.';return}
+  if(!kod){$('f').hidden=false;$('m').textContent='';return}
+  $('m').textContent='Načítám…';
+  try{const r=await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kod})}),d=await r.json();
+    if(!d.ok){kod='';try{localStorage.removeItem(KK)}catch(e){}$('f').hidden=false;$('g').innerHTML='';$('m').textContent='Kód nesedí, zkus to znovu.';return}
+    try{localStorage.setItem(KK,kod)}catch(e){}$('f').hidden=true;$('obn').hidden=false;$('m').textContent='';
+    $('g').innerHTML=dite('liza','Líza',d.radky)+dite('amelka','Amélka',d.radky);const z=Math.max(0,...d.radky.map(x=>N(x.zapsano)));$('z').textContent=z?'Poslední údaje přišly '+new Date(z).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'})+'.':'';
+  }catch(e){$('m').textContent='Přehled se nepodařilo načíst. Zkontroluj internet a zkus Obnovit.';$('obn').hidden=false}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();kod=$('kod').value.trim();$('kod').value='';nacti()});
+$('obn').addEventListener('click',nacti);let n=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kod&&Date.now()-n>6e4){n=Date.now();nacti()}});nacti();
+}</script></body></html>
