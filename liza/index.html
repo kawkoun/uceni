@@ -62,6 +62,9 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;min-heigh
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.rules>div{background:#ffffff14;border-radius:20px;padding:8px 24px 18px;font-size:20px}.bigl{font:800 96px/1.15 "Baloo 2",Andika,sans-serif;color:var(--sun)}
 .vl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid #ffffff2e;padding:8px 0}.vl .bigl{font-size:70px}.vl p{display:flex;flex-wrap:wrap;gap:8px;margin:0}.vl span{background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 14px;font-size:21px}
 @media(max-width:600px){#qz{grid-template-columns:1fr;align-content:center}.qv>svg{max-width:210px}.pic .qo{grid-template-columns:1fr 1fr}.qo .op{min-height:52px;font-size:20px}.qo.big .op{min-height:90px}.vl{grid-template-columns:54px minmax(0,1fr)}.vl .bigl{font-size:52px}}
+#bank{background:#fffdf3;border-radius:20px;padding:14px 20px;margin:14px 0 20px;max-width:1240px;display:grid;gap:12px}#bank .hp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0}#bank .hp b{font:800 40px/1 "Baloo 2",Andika,sans-serif;display:inline-flex;align-items:center;gap:8px}#bank .hp svg{width:38px}
+.od{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;font-size:18px}.od i{grid-column:1/-1;height:14px;border-radius:7px;background:#1d2a221f;overflow:hidden}.od u{display:block;height:100%;background:#e9a800;border-radius:7px}.od.je b{color:#1f6b38}.od.je u{background:#2f8f4e}
+.hz{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:6px 0 10px}.hz span{display:flex;gap:4px}.hz svg{width:clamp(38px,7vw,60px)}.hz .s{animation:hv .5s backwards}.hz p{margin:0;font-size:19px}@keyframes hv{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}}
 html[data-dite] #hub,html[data-dite] #girl>.back:not(#rl){display:none!important}
 #rl{margin-top:28px}.rd{max-width:860px;width:100%}.rd h3{font:800 23px/1.2 'Baloo 2',Andika,sans-serif;margin:26px 0 8px}.rd p{margin:0 0 6px}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:20px}.kp b{display:block;font:800 36px/1.1 'Baloo 2',Andika,sans-serif;color:var(--sun)}.br{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 36px;gap:10px;align-items:center;padding:4px 0}.br i{height:18px;border-radius:5px;background:#f0785f}.dy{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;border-top:1px solid #ffffff2e;padding:9px 0}#tl{min-height:48px;width:100%;max-width:300px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font-size:20px;padding:4px 14px;margin-bottom:6px}
 #hw{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,4vw,48px);align-items:center}#cl{width:100%;max-width:min(520px,58vh);margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}#cl text{font:800 34px "Baloo 2",Andika,sans-serif;text-anchor:middle;fill:#1d2a22}#cl [id]{cursor:grab}
@@ -70,7 +73,7 @@ html[data-dite] #hub,html[data-dite] #girl>.back:not(#rl){display:none!important
 @media(max-width:600px){#nas{grid-template-columns:1fr;gap:10px}#tab{display:none}.pad button{min-height:54px}}
 </style>
 <section id="hub" class="pg"><h1>Učení hrou</h1><a class="liza" href="#liza"><svg viewBox="0 0 200 180" aria-hidden="true"><g fill="#c9772b"><circle cx="48" cy="38" r="23"/><circle cx="152" cy="38" r="23"/></g><circle cx="49" cy="41" r="13" fill="#f3b3a0"/><circle cx="151" cy="41" r="13" fill="#f3b3a0"/><path d="M100 18c46 0 70 28 76 66 8 50-26 90-76 90s-84-40-76-90c6-38 30-66 76-66z" fill="#e0913c"/><path d="M100 18c10 0 18 2 25 4-6 22-12 42-25 60-13-18-19-38-25-60 7-2 15-4 25-4z" fill="#c9772b"/><path d="M100 84c14-14 44-14 62 2 16 16 10 52-14 68-14 12-30 18-48 18s-34-6-48-18c-24-16-30-52-14-68 18-16 48-16 62-2z" fill="#fff6e6"/><circle cx="44" cy="122" r="13" fill="#f7b9a4"/><circle cx="156" cy="122" r="13" fill="#f7b9a4"/><g fill="#2a1510"><circle cx="66" cy="78" r="12"/><circle cx="134" cy="78" r="12"/></g><circle cx="70" cy="73" r="4.5" fill="#fff"/><circle cx="138" cy="73" r="4.5" fill="#fff"/><path d="M91 100h18q3 0 1 4l-10 10-10-10q-2-4 1-4z" fill="#e5735f"/><path d="M100 113v8M100 121q-9 10-18 3M100 121q9 10 18 3" fill="none" stroke="#2a1510" stroke-width="4" stroke-linecap="round"/><path d="M93 127h14v11q-7 4-14 0z" fill="#fff" stroke="#2a1510" stroke-width="2.5"/><path d="M100 127v12" stroke="#2a1510" stroke-width="2"/><path d="M46 108l-32-6M46 116l-32 4M154 108l32-6M154 116l32 4" stroke="#8a4f1c" stroke-width="3" stroke-linecap="round"/></svg><b>LÍZA</b></a><a class="amelka" href="#amelka"><svg viewBox="0 0 200 180" aria-hidden="true"><g fill="#8b9199"><ellipse cx="46" cy="50" rx="40" ry="42"/><ellipse cx="154" cy="50" rx="40" ry="42"/></g><ellipse cx="48" cy="54" rx="25" ry="28" fill="#f4b6c0"/><ellipse cx="152" cy="54" rx="25" ry="28" fill="#f4b6c0"/><path d="M100 38c36 0 58 24 58 58 0 36-34 78-58 78s-58-42-58-78c0-34 22-58 58-58z" fill="#a9afb7"/><path d="M100 104c20 0 32 10 32 26 0 20-20 44-32 44s-32-24-32-44c0-16 12-26 32-26z" fill="#e4e7ea"/><path d="M92 40q8-20 20-18-8 8-4 18z" fill="#8b9199"/><g fill="#25262b"><ellipse cx="74" cy="94" rx="11" ry="13"/><ellipse cx="126" cy="94" rx="11" ry="13"/></g><circle cx="78" cy="88" r="4.5" fill="#fff"/><circle cx="130" cy="88" r="4.5" fill="#fff"/><ellipse cx="100" cy="134" rx="11" ry="8" fill="#ee7f93"/><path d="M100 142v6M100 148q-8 8-15 2M100 148q8 8 15 2" fill="none" stroke="#25262b" stroke-width="3.5" stroke-linecap="round"/><path d="M72 130l-44-8M72 138l-44 6M128 130l44-8M128 138l44 6" stroke="#5c626b" stroke-width="3" stroke-linecap="round"/></svg><b>AMÉLKA</b></a></section>
-<section id="girl" class="pg" hidden><a class="back" href="#hry">Zpět</a><div id="gh"></div><div id="cards"></div><a id="rl" class="back" href="#hry">Pro rodiče</a></section>
+<section id="girl" class="pg" hidden><a class="back" href="#hry">Zpět</a><div id="gh"></div><div id="bank"></div><div id="cards"></div><a id="rl" class="back" href="#hry">Pro rodiče</a></section>
 <section id="play" class="pg" hidden></section>
 <div id="pohori" hidden>
 <style>
@@ -229,7 +232,7 @@ function neigh(i){const c=M[i].c,o=ALL.filter(j=>j!=i).sort((a,b)=>Math.hypot(M[
 function step(){
   clearTimeout(tm);S.lock=false;S.tries=0;
   if(S.m=='uc'||S.m=='rod')return show();if(S.m=='tren'&&S.i<S.n){S.q.push(pick());S.k=Math.random()<.5?'najdi':'vyber'}
-  if(S.i>=S.q.length){if(S.m=='test'&&!S.end){const b=S.q.filter(i=>grade(S.ans[i]||'',i)<2);b.forEach(i=>setW(i,0));rec(S.n,b);ses.d.tests.push({ok:S.n-b.length,n:S.n});keep()}S.end=true}else{S.ch=(K()=='vyber'||S.m=='vrchol')?neigh(S.q[S.i]):null;S.no=[]}
+  if(S.i>=S.q.length){if(S.m=='test'&&!S.end){const b=S.q.filter(i=>grade(S.ans[i]||'',i)<2);S.ok=S.n-b.length;b.forEach(i=>setW(i,0));rec(S.n,b);ses.d.tests.push({ok:S.n-b.length,n:S.n});keep()}if(!S.end){S.ok??=S.m=='tren'?S.n-S.bq:S.n-S.miss.length;S.hz=window.hvezdicky?.('liza',S.ok,S.n)||''}S.end=true}else{S.ch=(K()=='vyber'||S.m=='vrchol')?neigh(S.q[S.i]):null;S.no=[]}
   show();
 }
 function show(){
@@ -294,7 +297,7 @@ function end(){
   const t=S.m=='test',gr=t?Object.fromEntries(S.q.map(i=>[i,grade(S.ans[i]||'',i)])):null;
   const bad=t?S.q.filter(i=>gr[i]<2):S.miss,ok=S.m=='tren'?S.n-S.bq:S.n-bad.length,all=!bad.length;
   const nx={tren:'napis',najdi:'vyber',vyber:'napis',napis:'test',test:'vrchol'}[S.m];
-  ui(all?'Všechno správně, Lízo!':t?`Máš ${ok} z ${S.n} úplně správně`:`Napoprvé ${ok} z ${S.n}`,'',(bad.length?`<button class="b" data-a="miss">Procvičit chyby (${bad.length})</button>`:'')+`<button class="${all&&nx?'g':bad.length?'g':'b'}" data-a="again">Znovu</button>`+(nx?`<button class="${all?'b':'g'}" data-m="${nx}">Dál: ${MODES.find(m=>m[0]==nx)[1]}</button>`:'')+CB());
+  ui(all?'Všechno správně, Lízo!':t?`Máš ${ok} z ${S.n} úplně správně`:`Napoprvé ${ok} z ${S.n}`,'',(S.hz||'')+(bad.length?`<button class="b" data-a="miss">Procvičit chyby (${bad.length})</button>`:'')+`<button class="${all&&nx?'g':bad.length?'g':'b'}" data-a="again">Znovu</button>`+(nx?`<button class="${all?'b':'g'}" data-m="${nx}">Dál: ${MODES.find(m=>m[0]==nx)[1]}</button>`:'')+CB());
   if(t&&!all)say(bad.map(i=>`${S.ans[i]?esc(S.ans[i]):'(prázdné)'} → <b>${M[i].n}</b>`).join(', '),'');
   else say(all?'Ani jedna chyba.':'Ještě si zopakuj: '+bad.map(i=>`<b>${S.m=='vrchol'?M[i].v+' ('+M[i].n+')':M[i].n}</b>`).join(', '));
   draw(Object.fromEntries(S.q.map(i=>[i,bad.includes(i)?(t&&gr[i]==1?'near':'bad'):'ok'])),[...new Set(S.q)]);
@@ -391,17 +394,62 @@ function days(id){
   const L={};for(const x of Object.values(load('pohori-cr-1-out',{}))){if(!x?.at)continue;const d=L[iso(new Date(x.at))]??={s:0,q:0,e:0,err:{}};d.s+=num0(x.s);d.q+=num0(x.q);d.e+=num0(x.e);const t0=Date.parse(x.at);d.a=Math.min(d.a??t0,t0);d.b=Math.max(d.b??0,t0+num0(x.s)*1000);for(const k in x.err||{}){const nm=POH[k]||k;d.err[nm]=(d.err[nm]||0)+num0(x.err[k])}}
   return L;
 }
+// --- hvězdičky: za dohrané kolo 1 až 5 podle toho, kolik procent bylo napoprvé správně.
+// Krátké kolo (pod 10 otázek) dá nejvýš 2, za den jde získat nejvýš 25, ať se nevyplatí hrát jen to nejlehčí.
+const DEN_MAX=25,HV=g=>load(g+'-hvezdy',{}),STAV=g=>load(g+'-stav',null);
+const hvSvg=(c='#ffc21a',k='')=>`<svg viewBox="0 0 40 40" aria-hidden="true" ${k}><path d="M20 3l5.200 11 12 1.500-8.900 8.200 2.400 11.900L20 29.700 9.300 35.600l2.400-11.900L2.800 15.500l12-1.500z" fill="${c}" stroke="#1d2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const hvSl=n=>n==1?'hvězdička':n>1&&n<5?'hvězdičky':'hvězdiček';
+const hv4=n=>n==1?'hvězdičku':hvSl(n);
+const hvMam=g=>{const t=STAV(g);return Math.max(0,Object.values(HV(g)).reduce((a,x)=>a+num0(x),0)+num0(t?.jine)-num0(t?.utraceno))};
+const hvZa=(ok,n,lim=5)=>{const p=ok/n,x=p<=0?0:p>=1?5:p>=.9?4:p>=.75?3:p>=.5?2:1;return Math.min(x,lim,n<10?2:5)};
+function hvezdicky(g,ok,n,lim){
+  if(!n)return'';const z=hvZa(ok,n,lim),L=HV(g),k=iso(),d=Math.max(0,Math.min(z,DEN_MAX-num0(L[k])));if(d){L[k]=num0(L[k])+d;save(g+'-hvezdy',L);syncSoon()}
+  return`<div class="hz"><span role="img" aria-label="${z} z 5">${[1,2,3,4,5].map(i=>i<=z?hvSvg(undefined,`class="s" style="animation-delay:${i*.15}s"`):hvSvg('#ffffff26')).join('')}</span><p>${d?`Máš ${d} ${hv4(d)} navíc, celkem <b>${hvMam(g)}</b>.`:!z?'Tentokrát bez hvězdičky, zkus to znovu.':`Dnes už máš plnou pokladničku, další přibydou zítra. Celkem <b>${hvMam(g)}</b>.`}</p></div>`;
+}
+window.hvezdicky=hvezdicky;
+function banka(){
+  if(!$('bank'))return;const m=hvMam(who),t=STAV(who),d=num0(HV(who)[iso()]),O=(t?.odmeny||[]).slice(0,6);
+  $('bank').innerHTML=`<p class="hp"><b>${hvSvg()}${m}</b><span>${d?`Dnes ti ${d<5?d==1?'přibyla':'přibyly':'přibylo'} ${d}. `:''}Za hru bez chyby je 5 hvězdiček.</span></p>`+O.map(o=>{const p=Math.min(1,m/o.c),je=m>=o.c;return`<div class="od ${je?'je':''}"><b>${esc(o.n)}</b><span>${je?'Máš nasbíráno, řekni rodičům!':`ještě ${o.c-m} z ${o.c}`}</span><i><u style="width:${p*100}%"></u></i></div>`}).join('');
+}
+// --- připomínky na iPad. Povolit je jde jen z ikony na ploše, text je v sw.js.
+const MUZE='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const klicB=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+let odber=null;
+async function prihlas(){
+  const reg=await navigator.serviceWorker.register('sw.js'),k=STAV(HOME)?.klic;await navigator.serviceWorker.ready;let p=await reg.pushManager.getSubscription();
+  const mam=p?.options?.applicationServerKey;if(p&&mam&&String(new Uint8Array(mam))!=String(klicB(k))){await p.unsubscribe();p=null}
+  return p||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:klicB(k)});
+}
+async function pripomZap(b){
+  const kam=$('ppm');b.disabled=true;
+  try{if(await Notification.requestPermission()!='granted'){kam.textContent='Upozornění nejsou povolená. Zapneš je v Nastavení iPadu, Oznámení, '+name()+'.';b.disabled=false;return}
+    kam.textContent='Zapínám…';const p=await prihlas();odber={kdo:HOME,adresa:p.endpoint};const ok=await sync(1);save('uceni-push',ok?p.endpoint:'');if(!ok)throw 0;
+  }catch(e){kam.textContent='Nepovedlo se to. Zkontroluj internet a zkus to znovu.';b.disabled=false;return}
+  pripom();
+}
+async function pripomVyp(b){
+  b.disabled=true;odber={kdo:HOME,adresa:null};const ok=await sync(1);if(ok){save('uceni-push','');try{await(await(await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe()}catch(e){}pripom()}else{b.disabled=false;$('ppm').textContent='Nepovedlo se to. Zkontroluj internet a zkus to znovu.'}
+}
+function pripom(){
+  const e=$('pp');if(!e)return;const zap=MUZE&&Notification.permission=='granted'&&load('uceni-push','');
+  e.innerHTML=!HOME||!MUZE?'<p id="ppm">Připomínky jdou zapnout jen v aplikaci z ikony na ploše iPadu.</p>':!STAV(HOME)?.klic?'<p id="ppm">Připomínky se načítají. Pokud to trvá dlouho, zkontroluj internet.</p>'
+   :zap?'<p id="ppm">Zapnuté. Po dvou dnech bez cvičení přijde v 18 hodin upozornění.</p><button class="g" data-do="ppv">Vypnout na tomto iPadu</button>':'<p id="ppm">Po dvou dnech bez cvičení přijde v 18 hodin upozornění.</p><button class="b" data-do="ppz">Zapnout připomínky</button>';
+}
 // --- odesílání do tabulky rodičů. Bez adresy SBER se nic neposílá.
 const SBER='https://script.google.com/macros/s/AKfycbxOxIRKrLqqp7Dg18f2xS7hN-Dahbn_AbmO3KOoMuBpw0x6t6n70ngX9ghF2dDs4Zuxxg/exec';
 const DEV=(()=>{let d=load('uceni-zarizeni','');if(!/^[a-z0-9]{8,16}$/.test(d)){d=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12);save('uceni-zarizeni',d)}return d})();
 let st=0,sb=false;
 const syncSoon=(t=6000)=>{if(!SBER)return;clearTimeout(st);st=setTimeout(sync,t)};
-async function sync(){
-  if(!SBER||sb)return;const sent=load('uceni-odeslano',{}),rows=[],keep=who,now={};
+let stavT=0;
+async function sync(hned){
+  if(!SBER)return;if(sb){if(!hned)return;for(let i=0;i<60&&sb;i++)await new Promise(r=>setTimeout(r,250))}const sent=load('uceni-odeslano',{}),rows=[],keep=who,now={};
   for(const k of Object.keys(GIRLS)){who=k;for(const g of GAMES.filter(x=>x.who.includes(k))){const L=days(g.id);for(const d of Object.keys(L).sort().slice(-14)){const v=L[d];if(!v.q)continue;const id=[k,g.id,d].join('|'),h=[v.q,v.e,Math.round(v.s)].join('/');now[id]=h;if(sent[id]!=h)rows.push({kdo:k,hra:g.id,den:d,od:Math.round(v.a||0),do:Math.round(v.b||0),s:Math.round(v.s),q:v.q,e:v.e,err:Object.fromEntries(worst(v.err,12))})}}}
-  who=keep;if(!rows.length)return;sb=true;let ok=false;
-  try{const r=await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({zarizeni:DEV,radky:rows.slice(0,40)}),keepalive:true});ok=(await r.json()).ok===true}catch(e){}
-  sb=false;if(ok){for(const x of rows.slice(0,40)){const id=[x.kdo,x.hra,x.den].join('|');sent[id]=now[id]}for(const id in sent)if(!now[id])delete sent[id];save('uceni-odeslano',sent);if(rows.length>40)syncSoon(1000)}
+  who=keep;const hs=load('uceni-hvezdy-odeslano',{}),hv=[];for(const k of Object.keys(GIRLS)){const L=HV(k);for(const d in L)if(hs[k+d]!==L[d])hv.push({kdo:k,den:d,n:L[d]})}
+  const chci=HOME||who,od=odber;if(!hned&&!rows.length&&!hv.length&&Date.now()-stavT<6e4)return;sb=true;let ok=false,o=null;
+  try{const r=await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({zarizeni:DEV,radky:rows.slice(0,40),hvezdy:hv.slice(0,60),stav:chci,...(od?{push:od}:{})}),keepalive:true});o=await r.json();ok=o.ok===true}catch(e){}
+  sb=false;if(ok&&o.stav){stavT=Date.now();for(const h of hv.slice(0,60))hs[h.kdo+h.den]=h.n;save('uceni-hvezdy-odeslano',hs);save(chci+'-stav',o.stav);if(od&&odber===od)odber=null;if(!$('girl').hidden)banka();if($('ppm')?.textContent.startsWith('Připomínky se načítají'))pripom()}
+  if(ok){for(const x of rows.slice(0,40)){const id=[x.kdo,x.hra,x.den].join('|');sent[id]=now[id]}for(const id in sent)if(!now[id])delete sent[id];save('uceni-odeslano',sent);if(rows.length>40)syncSoon(1000)}
+  return ok&&!!o.stav;
 }
 document.addEventListener('visibilitychange',()=>{document.hidden?sync():syncSoon(1500)});addEventListener('online',()=>syncSoon(1500));
 document.addEventListener('click',e=>{if(e.target.closest('#pohori'))syncSoon()});
@@ -423,10 +471,12 @@ function rodice(){
   for(const x of g){const L=days(x.id);for(const k in L){const d=L[k];if(!d.q)continue;(D[k]??=[]).push([x.t,d]);S+=d.s;Q+=d.q;C+=d.e;for(const n in d.err)E[n]=(E[n]||0)+d.err[n]}}
   const W=worst(E,10);let tel='';try{tel=localStorage.getItem(TELK)||''}catch(e){}
   $('play').innerHTML=top2(name()+': pro rodiče')+`<div class="row">${send()}</div><div class="rd"><div class="kp">${[['Čas',Q?cz(S):'0 min'],['Dnů cvičení',Object.keys(D).length],['Otázek',Q],['Chyb',C]].map(a=>`<div><b>${a[1]}</b>${a[0]}</div>`).join('')}</div>
+  <h3>Hvězdičky</h3><p>${name()} má teď ${hvMam(who)} ${hv4(hvMam(who))}. Odměny zadáte a předáte na <b>uceni.kawkoun.cz/rodice</b>.</p>
+  <h3>Připomínky</h3><div id="pp"></div>
   <h3>Nejčastější chyby</h3>${W.map(a=>`<div class="br"><span>${esc(a[0])}</span><i style="width:${a[1]/W[0][1]*100}%"></i><b>${a[1]}</b></div>`).join('')||'<p>Zatím žádné chyby.</p>'}
   <h3>Po dnech</h3>${Object.keys(D).sort().reverse().map(k=>`<div class="dy"><b>${hezky(k)}</b><div>${D[k].map(([t,d])=>`<p>${t}: ${cz(d.s)}, otázek ${d.q}, chyb ${d.e}</p>`).join('')}</div></div>`).join('')||'<p>Až proběhne první cvičení, objeví se tady.</p>'}
   <h3><label for="tl">WhatsApp číslo na maminku</label></h3><input id="tl" type="tel" autocomplete="off" placeholder="603 000 000" value="${esc(tel)}"><p id="tlm"></p><p>${SBER?'Výsledky se samy ukládají do přehledu pro rodiče. Telefonní číslo zůstává jen v tomto zařízení.':'Údaje i číslo zůstávají jen v tomto iPadu. Odešlou se, až ve WhatsAppu klepneš na odeslat.'}</p></div>`;
-  telm();
+  telm();pripom();
 }
 const telm=()=>{const ok=!wa().includes('wa.me/?'),v=$('tl').value.trim();$('tlm').textContent=!v?'Bez čísla WhatsApp nabídne seznam kontaktů.':ok?'Uloženo. WhatsApp otevře rovnou konverzaci s maminkou.':'Číslo není celé. Zadej devět číslic, nebo číslo s předvolbou.'};
 
@@ -439,7 +489,7 @@ function route(){
   document.body.className=v=='girl'?who:'';
   if(v=='girl')$('gh').innerHTML=GIRLS[who].pic+`<div><h1>${GIRLS[who].hi}</h1>${GAMES.some(x=>x.who.includes(who))?'<p class="sub">Co budeš dnes trénovat?</p>':''}</div>`,
     $('cards').innerHTML=GAMES.filter(x=>x.who.includes(who)).map(x=>{const p=Math.round(x.pct(who)*100);return`<a class="game" href="${x.href?x.href():'#'+who+'-'+x.id}">${x.pic}<div><b>${x.t}</b>${p?`Umíš ${p} %`:'Ještě jsi nezačala'}<i><u style="width:${p}%"></u></i></div></a>`}).join('')||'<p class="sub">Tvoje první hra se právě chystá.</p>',
-    $('rl').href='#'+who+'-rodice';
+    $('rl').href='#'+who+'-rodice',banka();
   if(v=='play'){game=id;last=0;whole=false;({kraje:()=>kraje('uc'),nasobilka:nas,hodiny:()=>hod('uc'),vyjm:()=>quiz('uc'),anglictina:()=>quiz('uc'),uu:()=>quiz('uc'),tvary:()=>quiz('uc'),pocitani:poc,rodice})[id]()}
   scrollTo(0,0);
 }
@@ -484,7 +534,8 @@ function kans(i,b){
 function fin(n,again){
   const ok=n-G.bad;$('pq').textContent=G.bad?`Napoprvé ${ok} z ${n}`:`Všechno správně, ${GIRLS[who].on}!`;
   say(G.bad?'Ještě si zopakuj: '+[...G.miss].map(x=>`<b>${esc(x)}</b>`).join(', '):'Ani jedna chyba.');
-  return `<button class="b" data-do="${again}" data-m="${G.m||''}">Znovu</button>`+send();
+  const lim=game=='nasobilka'&&(G.b-G.a+1)*(G.b-G.a+2)/2<10?2:5;
+  return hvezdicky(who,ok,n,lim)+`<button class="b" data-do="${again}" data-m="${G.m||''}">Znovu</button>`+send();
 }
 function kend(){$('po').innerHTML=fin(G.i,'k');G.lock=true;kdraw({},KR.map((_,i)=>i));G.t=''}
 
@@ -630,7 +681,7 @@ $('play').addEventListener('click',async e=>{
   const p=e.target.closest('#km [data-k]');if(p){const i=+p.dataset.k;if(G.m=='uc'){G.sel=G.sel==i?-1:i;klearn()}else if(G.t=='n'||G.t=='m')kans(i);return}
   if(e.target.closest('#w2')){$('w2').href=wa();return}
   const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do;
-  if(d=='k')kraje(b.dataset.m);if(d=='n')nas();if(d=='p')poc();if(d=='q')quiz(b.dataset.m);if(d=='sp')speak(b.dataset.t);if(d=='qa'&&!G.lock)qres(b.dataset.v==G.x.a,b);if(d=='h')hod(b.dataset.m);if(d=='hp')hans(b.dataset.t,b);if(d=='ho')hset();if(d=='hh')hmove(+b.dataset.n);if(d=='ko')kans(+b.dataset.i,b);if(d=='d')digit(b.dataset.n);if(d=='del'&&!G.lock){G.v=G.v.slice(0,-1);nex()}if(d=='ok')game=='pocitani'?pok():nok();
+  if(d=='ppz')pripomZap(b);if(d=='ppv')pripomVyp(b);if(d=='k')kraje(b.dataset.m);if(d=='n')nas();if(d=='p')poc();if(d=='q')quiz(b.dataset.m);if(d=='sp')speak(b.dataset.t);if(d=='qa'&&!G.lock)qres(b.dataset.v==G.x.a,b);if(d=='h')hod(b.dataset.m);if(d=='hp')hans(b.dataset.t,b);if(d=='ho')hset();if(d=='hh')hmove(+b.dataset.n);if(d=='ko')kans(+b.dataset.i,b);if(d=='d')digit(b.dataset.n);if(d=='del'&&!G.lock){G.v=G.v.slice(0,-1);nex()}if(d=='ok')game=='pocitani'?pok():nok();
   if(d=='copy'){const t=report(whole);try{await navigator.clipboard.writeText(t);b.textContent='Zkopírováno, vlož to do zprávy'}catch(x){if(!$('rep2'))b.insertAdjacentHTML('afterend','<textarea id="rep2" readonly rows="6" style="width:100%;max-width:520px;font-size:16px" aria-label="Výsledek k ručnímu zkopírování"></textarea>');$('rep2').value=t;$('rep2').focus();$('rep2').select()}}
 });
 $('play').addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='qf'||G.lock)return;const v=$('qi').value.trim().toLowerCase().replace(/\s+/g,' ');if(!v)return say('Nejdřív něco napiš.');qres(v==G.x.write)});
@@ -728,6 +779,8 @@ function qres(ok,b){
   say(x.hint||(x.pic?`Tohle je <b>${esc(b.getAttribute('aria-label'))}</b>. Zkus to znovu.`:'Zkus to ještě jednou.'),'bad');
 }
 
-addEventListener('hashchange',()=>{route();syncSoon(1500)});route();syncSoon(2500);
+addEventListener('hashchange',()=>{route();syncSoon(1500)});route();syncSoon(300);
+// iPad občas adresu pro upozornění změní, proto se při otevření ověří
+if(HOME&&MUZE&&Notification.permission=='granted'&&load('uceni-push','')&&STAV(HOME)?.klic)prihlas().then(p=>{if(p.endpoint!=load('uceni-push','')||STAV(HOME).push===false){odber={kdo:HOME,adresa:p.endpoint};sync(1).then(ok=>ok&&save('uceni-push',p.endpoint))}}).catch(()=>{});
 }
 </script></body></html>

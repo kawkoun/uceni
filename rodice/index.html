@@ -11,9 +11,13 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 #g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}.c{border-radius:22px;padding:20px;color:#1d2a22}.liza{background:#ffb347}.amelka{background:#7fd1de}.h{display:flex;gap:14px;align-items:center}.h img{width:66px;height:66px;border-radius:16px}.h p{margin:2px 0 0;font-weight:700}
 .k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;background:#fffdf3;border-radius:16px;padding:12px}.k b{display:block;font:800 25px/1.1 "Baloo 2",Andika,sans-serif}.k span{font-size:14px}
 .d{background:#fffdf3;border-radius:14px;padding:10px 14px;margin-top:8px}.d p{margin:3px 0;font-size:16px}.d .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}.ch{display:flex;flex-wrap:wrap;gap:6px}.ch span{background:#fffdf3;border-radius:10px;padding:4px 12px}
+.c button{min-height:44px;padding:4px 14px}.c button.g,.c button.x{background:#1d2a221c;color:inherit;font-weight:400}button:disabled{opacity:.45;cursor:default}
+.o{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fffdf3;border-radius:14px;padding:8px 8px 8px 14px;margin-top:8px}.o>span{flex:1 1 90px;overflow-wrap:anywhere}.o button{padding:4px 11px}.o small{display:block;font-size:15px}
+.n{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-top:10px}.n label{font-size:15px}.n input[type=text],.n input[type=number]{display:block;max-width:none;padding:6px 12px}.n .ob{display:flex;gap:10px;align-items:center;align-self:center;font-size:16px;min-height:44px}.n .ob input{width:24px;min-height:24px;height:24px;margin:0}
+.c p{margin:6px 0}#t{background:#ffffff14;border-radius:22px;padding:6px 20px 18px;margin-top:20px}#t .r{display:flex;flex-wrap:wrap;gap:10px}#m:not(:empty){background:#ffffff1f;border-radius:12px;padding:10px 16px}
 </style></head><body><div class="w"><header><h1>Jak holky cvičí</h1><button id="obn" class="g" hidden>Obnovit</button></header>
 <form id="f" hidden><p><label for="kod">Zadej kód pro rodiče</label></p><input id="kod" type="password" autocomplete="current-password"> <button>Otevřít</button></form>
-<p id="m" aria-live="polite"></p><div id="g"></div><p id="z"></p></div>
+<p id="m" aria-live="polite"></p><div id="g"></div><section id="t" hidden></section><p id="z"></p></div>
 <script>{
 const SBER='https://script.google.com/macros/s/AKfycbxOxIRKrLqqp7Dg18f2xS7hN-Dahbn_AbmO3KOoMuBpw0x6t6n70ngX9ghF2dDs4Zuxxg/exec';
 const HRY={pohori:'Pohoří Česka',kraje:'Kraje a krajská města',nasobilka:'Malá násobilka',vyjm:'Vyjmenovaná slova',hodiny:'Hodiny',pocitani:'Počítání do 100',anglictina:'Angličtina',uu:'Čárka, nebo kroužek',tvary:'Geometrické tvary'};
@@ -28,19 +32,59 @@ function dite(id,jm,R){
   const L=R.filter(x=>x.kdo==jm),dny=[...new Set(L.map(x=>x.den))].sort().reverse(),dn=L.filter(x=>x.den==iso(new Date())),od=iso(new Date(Date.now()-6*864e5)),t=L.filter(x=>x.den>=od),E=errs(t,8);
   return `<section class="c ${id}"><div class="h"><img src="/ikony/${id}-180.png" alt=""><div><h2>${jm}</h2><p>${dn.length?`Dnes cvičila ${min(sum(dn,'s'))}, naposledy v ${cas(Math.max(...dn.map(x=>N(x.do))))}`:dny.length?'Dnes ještě necvičila':'Zatím žádné cvičení'}</p></div></div>
   <div class="k">${[['Čas',min(sum(t,'s'))],['Dní',new Set(t.map(x=>x.den)).size],['Otázek',sum(t,'q')],['Chyb',sum(t,'e')]].map(a=>`<div><b>${a[1]}</b><span>${a[0]}</span></div>`).join('')}</div><p>Součet za posledních 7 dní</p>
+  ${odm(id,jm)}
   ${E.length?`<h3>Co jí teď nejde</h3><div class="ch">${E.map(a=>`<span>${esc(a[0])} ${a[1]}×</span>`).join('')}</div>`:''}
   ${dny.length?'<h3>Po dnech</h3>':''}${dny.slice(0,14).map(k=>{const D=L.filter(x=>x.den==k).sort((a,b)=>N(a.od)-N(b.od));return `<div class="d"><div class="t"><span>${esc(den(k))}</span><span>${min(sum(D,'s'))}</span></div>${D.map(x=>`<p>${cas(N(x.od))}–${cas(N(x.do))} ${esc(HRY[x.hra]||x.hra)}: otázek ${N(x.q)}, chyb ${N(x.e)}</p>`).join('')}</div>`}).join('')}</section>`;
 }
+// --- hvězdičky, odměny a připomínky
+let DATA=null;const DR={liza:'Amélku',amelka:'Lízu'},hv=n=>n==1?'hvězdička':n>1&&n<5?'hvězdičky':'hvězdiček';
+function odm(id,jm){
+  const x=DATA.deti?.[id];if(!x)return'';const z=N(x.hvezdy)-N(x.utraceno);
+  return `<h3>Hvězdičky a odměny</h3><p><b>Má ${z} ${z==1?'hvězdičku':hv(z)}</b>, celkem nasbírala ${N(x.hvezdy)}.</p>
+  ${x.odmeny.map(o=>`<div class="o"><span><b>${esc(o.n)}</b><small>${z>=o.c?`Stojí ${o.c}, má dost`:`Stojí ${o.c}, chybí ${o.c-z}`}</small></span><button data-a="predat" data-k="${id}" data-id="${esc(o.id)}" data-q="Předat odměnu „${esc(o.n)}“ a odečíst ${o.c} ${o.c==1?'hvězdičku':hv(o.c)}?" ${z>=o.c?'':'disabled'}>Předat</button><button class="x" data-a="smazat" data-k="${id}" data-id="${esc(o.id)}" data-q="Smazat odměnu „${esc(o.n)}“ z nabídky?">Smazat</button></div>`).join('')||'<p>Zatím tu není žádná odměna. Přidej první.</p>'}
+  <form class="n" data-k="${id}"><label>Nová odměna<input type="text" name="nazev" maxlength="60" placeholder="třeba kino" required></label><label>Hvězdiček<input type="number" name="cena" min="1" max="9999" inputmode="numeric" placeholder="100" required></label><label class="ob"><input type="checkbox" name="obe"> i pro ${DR[id]}</label><button>Přidat</button></form>
+  ${x.predano.length?`<h3>Předané odměny</h3>${x.predano.map(o=>`<div class="o"><span>${esc(o.n)}<small>${new Date(o.kdy).toLocaleDateString('cs-CZ')}, ${o.c} ${hv(o.c)}</small></span><button class="x" data-a="vratit" data-k="${id}" data-id="${esc(o.id)}" data-q="Zrušit předání a vrátit ${o.c} ${o.c==1?'hvězdičku':hv(o.c)}?">Vrátit</button></div>`).join('')}`:''}
+  <h3>Připomínky</h3><p>${!x.ipady?`Na iPadu ještě nejsou povolené. V aplikaci ${jm} otevři dole Pro rodiče a klepni na Zapnout připomínky.`:x.prip?'Zapnuté. Po dvou dnech bez cvičení přijde v 18 hodin upozornění.':'Vypnuté, třeba na prázdniny.'}</p>
+  ${!x.ipady&&x.prip?'':`<button class="g" data-a="pripominky" data-k="${id}" data-zap="${x.prip?'':1}">${x.prip?'Vypnout':'Zapnout'}</button>`} ${x.ipady?`<button class="g" data-a="zkouska" data-k="${id}">Poslat zkušební</button>`:''}`;
+}
+const MUZE='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const DEV=(()=>{let d='';try{d=localStorage.getItem('uceni-rodic-zarizeni')||''}catch(e){}if(!/^[a-z0-9]{8,16}$/.test(d)){d=(Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12);try{localStorage.setItem('uceni-rodic-zarizeni',d)}catch(e){}}return d})();
+function telefon(){
+  const x=DATA.rodice;$('t').hidden=!x;if(!x)return;const tady=x.tady&&MUZE&&Notification.permission=='granted';
+  $('t').innerHTML=`<h3>Upozornění pro rodiče</h3><p>${tady?'Na tomhle telefonu jsou zapnutá. Přijdou, když některá z holek docvičí nebo když čtyři dny necvičí.':MUZE?'Přijdou, když některá z holek docvičí nebo když čtyři dny necvičí. Každý rodič je zapíná na svém telefonu.':'Na iPhonu si nejdřív dej tuhle stránku na plochu (Sdílet, Přidat na plochu) a otevři ji z ikony. Pak tu půjdou zapnout.'}</p>
+  <div class="r">${tady?'<button class="g" data-a="zkouskaRodic">Poslat zkušební</button><button class="g" data-a="odvyp">Vypnout na tomhle telefonu</button>':MUZE?'<button data-a="odzap">Zapnout na tomhle telefonu</button>':''}</div>
+  ${x.adresy?`<p>${x.maily?'Chodí vám i maily. Až budou upozornění fungovat vám oběma, můžete je vypnout.':'Maily jsou vypnuté.'}</p><button class="g" data-a="maily" data-zap="${x.maily?'':1}">${x.maily?'Vypnout maily':'Zapnout maily'}</button>`:''}`;
+}
+const klicB=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+// adresu telefonu zná i sw.js, aby si uměl vyzvednout text zprávy
+async function odber(zap){
+  const reg=await navigator.serviceWorker.register('/rodice/sw.js');await navigator.serviceWorker.ready;let p=await reg.pushManager.getSubscription();
+  if(!zap){await p?.unsubscribe();return null}
+  const k=klicB(DATA.rodice.klic),m=p?.options?.applicationServerKey;if(p&&m&&String(new Uint8Array(m))!=String(k)){await p.unsubscribe();p=null}
+  return(p||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})).endpoint;
+}
+const posli=async o=>(await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kod,zarizeni:DEV,...o})})).json();
+let bezi=false;
+async function akce(o){
+  if(bezi)return;bezi=true;document.querySelectorAll('#g button,#t button').forEach(b=>b.disabled=true);$('m').textContent='Ukládám…';
+  try{
+    if(o.akce=='odzap'||o.akce=='odvyp'){const z=o.akce=='odzap';if(z&&await Notification.requestPermission()!='granted'){$('m').textContent='Upozornění nejsou povolená. Zapneš je v Nastavení telefonu, Oznámení, Jak cvičí.';kresli();return}o={akce:'odber',adresa:await odber(z)}}
+    const d=await posli(o);if(!d.ok)throw 0;DATA=d;$('m').textContent=d.zprava||'';kresli();
+  }catch(e){$('m').textContent='Nepovedlo se to uložit. Zkontroluj internet a zkus to znovu.';kresli()}finally{bezi=false}
+}
+function kresli(){$('g').innerHTML=dite('liza','Líza',DATA.radky)+dite('amelka','Amélka',DATA.radky);telefon()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.dataset.q&&!confirm(b.dataset.q))return;akce({akce:b.dataset.a,kdo:b.dataset.k,id:b.dataset.id,zap:!!b.dataset.zap})});
+$('g').addEventListener('submit',e=>{e.preventDefault();const f=e.target;akce({akce:'pridat',kdo:f.dataset.k,nazev:f.nazev.value,cena:+f.cena.value,obe:f.obe.checked})});
 async function nacti(){
   if(!SBER){$('m').textContent='Přehled ještě není zapnutý.';return}
   if(!kod){$('f').hidden=false;$('m').textContent='';return}
   $('m').textContent='Načítám…';
-  try{const r=await fetch(SBER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kod})}),d=await r.json();
-    if(!d.ok){kod='';try{localStorage.removeItem(KK)}catch(e){}$('f').hidden=false;$('g').innerHTML='';$('m').textContent='Kód nesedí, zkus to znovu.';return}
+  try{const d=await posli({});
+    if(!d.ok){kod='';try{localStorage.removeItem(KK)}catch(e){}$('f').hidden=false;$('g').innerHTML='';$('t').hidden=true;$('m').textContent='Kód nesedí, zkus to znovu.';return}
     try{localStorage.setItem(KK,kod)}catch(e){}$('f').hidden=true;$('obn').hidden=false;$('m').textContent='';
-    $('g').innerHTML=dite('liza','Líza',d.radky)+dite('amelka','Amélka',d.radky);const z=Math.max(0,...d.radky.map(x=>N(x.zapsano)));$('z').textContent=z?'Poslední údaje přišly '+new Date(z).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'})+'.':'';
+    DATA=d;kresli();const z=Math.max(0,...d.radky.map(x=>N(x.zapsano)));$('z').textContent=z?'Poslední údaje přišly '+new Date(z).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'})+'.':'';
   }catch(e){$('m').textContent='Přehled se nepodařilo načíst. Zkontroluj internet a zkus Obnovit.';$('obn').hidden=false}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();kod=$('kod').value.trim();$('kod').value='';nacti()});
-$('obn').addEventListener('click',nacti);let n=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kod&&Date.now()-n>6e4){n=Date.now();nacti()}});nacti();
+$('obn').addEventListener('click',nacti);let n=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kod&&!bezi&&![...document.querySelectorAll('.n input')].some(i=>i.type!='checkbox'&&i.value)&&Date.now()-n>6e4){n=Date.now();nacti()}});nacti();
 }</script></body></html>
